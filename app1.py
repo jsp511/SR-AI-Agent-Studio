@@ -111,11 +111,11 @@ st.write("")
 heading("BUILT FOR EVERYDAY BUSINESS", "AI Agents for 5 Small-Business Types",
         "ప్రతి చిన్న వ్యాపారానికి ఒకే రకమైన అవసరాలు ఉండవు. అందుకే మీ business workflow కి తగ్గట్టు agent ని configure చేస్తాము.")
 businesses = [
-    ("boutique.png", "Boutique & Fashion Stores", "సైజులు, ధరలు, కొత్త collections, product enquiries మరియు store visits కోసం."),
-    ("salon.png", "Beauty Salons & Spas", "Service details, appointment requests, timings మరియు reminders కోసం."),
-    ("bakery.png", "Bakeries & Home Food", "Menu enquiries, custom cake orders, pickup details మరియు order updates కోసం."),
-    ("gym.png", "Gyms & Fitness Studios", "Trial sessions, membership enquiries, class schedules మరియు lead follow-ups కోసం."),
-    ("realestate.png", "Real Estate & Local Services", "Property/service enquiries, visit requests, customer details మరియు follow-ups కోసం."),
+    ("boutique.svg", "Boutique & Fashion Stores", "సైజులు, ధరలు, కొత్త collections, product enquiries మరియు store visits కోసం."),
+    ("salon.svg", "Beauty Salons & Spas", "Service details, appointment requests, timings మరియు reminders కోసం."),
+    ("bakery.svg", "Bakeries & Home Food", "Menu enquiries, custom cake orders, pickup details మరియు order updates కోసం."),
+    ("gym.svg", "Gyms & Fitness Studios", "Trial sessions, membership enquiries, class schedules మరియు lead follow-ups కోసం."),
+    ("realestate.svg", "Real Estate & Local Services", "Property/service enquiries, visit requests, customer details మరియు follow-ups కోసం."),
 ]
 for start in range(0, len(businesses), 2):
     row = st.columns(2)
@@ -128,11 +128,11 @@ st.write("")
 heading("CUSTOMER STORIES", "Sample Customer Stories",
         "క్రింద ఉన్నవి design preview కోసం రాసిన sample testimonials మాత్రమే. నిజమైన customer feedback వచ్చిన తర్వాత వారి అనుమతితో replace చేయండి.")
 testimonials = [
-    ("boutique.png", "“Customer enquiries ని ఒకే చోట collect చేయడం easy అయింది.”", "Boutique Owner", "Fashion Boutique"),
-    ("salon.png", "“Appointments గురించి repeated calls చేయాల్సిన పని తగ్గింది.”", "Salon Manager", "Beauty Salon"),
-    ("bakery.png", "“Custom order details ముందుగానే collect అవుతున్నాయి.”", "Home Baker", "Home Bakery"),
-    ("gym.png", "“Trial session leads ని timely గా contact చేయగలుగుతున్నాం.”", "Fitness Studio Owner", "Gym & Fitness"),
-    ("realestate.png", "“Property enquiries, budget మరియు visit preference organised గా వస్తున్నాయి.”", "Property Consultant", "Real Estate"),
+    ("boutique.svg", "“Customer enquiries ని ఒకే చోట collect చేయడం easy అయింది.”", "Boutique Owner", "Fashion Boutique"),
+    ("salon.svg", "“Appointments గురించి repeated calls చేయాల్సిన పని తగ్గింది.”", "Salon Manager", "Beauty Salon"),
+    ("bakery.svg", "“Custom order details ముందుగానే collect అవుతున్నాయి.”", "Home Baker", "Home Bakery"),
+    ("gym.svg", "“Trial session leads ని timely గా contact చేయగలుగుతున్నాం.”", "Fitness Studio Owner", "Gym & Fitness"),
+    ("realestate.svg", "“Property enquiries, budget మరియు visit preference organised గా వస్తున్నాయి.”", "Property Consultant", "Real Estate"),
 ]
 testimonial_cols = st.columns(5)
 for col, (img, quote, person, role) in zip(testimonial_cols, testimonials):
