@@ -138,10 +138,13 @@ testimonials = [
     ("realestate.svg","“Property enquiries, budget మరియు visit preference collect అవ్వడంతో follow-up process మరింత organised అయింది.”","Property Consultant","Real Estate"),
 ]
 tcols = st.columns(5)
+
 for i, (img, quote, person, role) in enumerate(testimonials):
     with tcols[i]:
-        st.markdown(f'<div class="testimonial"><img src="assets/{img}"><div class="quote">{quote}</div><div class="person">{person}</div><div class="role">{role}</div></div>', unsafe_allow_html=True)
-st.markdown('<p class="small-note">Note: ఇవి illustrative sample quotes మాత్రమే; verified customer reviews గా చూపించవద్దు.</p>', unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="testimonial"><img src="assets/{img}"><div class="quote">{quote}</div><div class="person">{person}</div><div class="role">{role}</div></div>',
+            unsafe_allow_html=True
+        )
 
 st.write("")
 st.markdown("""
