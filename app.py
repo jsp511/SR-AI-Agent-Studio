@@ -118,9 +118,15 @@ for start in range(0, len(businesses), 2):
     for j, item in enumerate(businesses[start:start+2]):
         img, title, desc = item
         with row[j]:
-            st.image(str(ASSETS / img), use_container_width=True)
-            st.markdown(f"**{title}**")
-            st.caption(desc)
+            image_path = ASSETS / img
+
+if image_path.is_file():
+    st.image(str(image_path), use_container_width=True)
+else:
+    st.warning(f"Image not found: {img}")
+    st.info("Please upload the assets folder to GitHub.")
+    st.markdown(f"**{title}**")
+    st.caption(desc)
 
 st.write("")
 section_heading("CUSTOMER STORIES", "Small-Business Success Stories", "క్రింద ఉన్నవి sample testimonial drafts మాత్రమే — design preview కోసం. నిజమైన customer feedback వచ్చిన తర్వాత వారి అనుమతితో replace చేయండి.")
