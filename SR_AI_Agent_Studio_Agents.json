@@ -1,0 +1,61 @@
+{
+  "studio": "SR AI Agent Studio",
+  "description": "Bilingual AI agents and automations for small businesses.",
+  "webhook": "https://jsp511.app.n8n.cloud/webhook/sr-agent-studio-enquiry",
+  "agents": [
+    {
+      "id": "enquiry_lead",
+      "name": "Enquiry & Lead Agent",
+      "telugu": "ఎంక్వైరీ మరియు లీడ్ ఏజెంట్",
+      "functions": [
+        "Collect customer name and phone",
+        "Understand customer requirement",
+        "Capture business/service interest",
+        "Forward lead to business owner"
+      ]
+    },
+    {
+      "id": "booking",
+      "name": "Appointment & Booking Agent",
+      "telugu": "అపాయింట్‌మెంట్ బుకింగ్ ఏజెంట్",
+      "functions": [
+        "Collect preferred date and time",
+        "Capture service selection",
+        "Send booking request",
+        "Trigger reminders"
+      ]
+    },
+    {
+      "id": "support_faq",
+      "name": "Customer Support & FAQ Agent",
+      "telugu": "కస్టమర్ సపోర్ట్ ఏజెంట్",
+      "functions": [
+        "Answer approved FAQs",
+        "Share business hours and service details",
+        "Route complex questions to a human"
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Product & Order Agent",
+      "telugu": "ప్రొడక్ట్ మరియు ఆర్డర్ ఏజెంట్",
+      "functions": [
+        "Answer product and menu questions",
+        "Collect order details",
+        "Capture pickup or delivery preference",
+        "Send order summary"
+      ]
+    },
+    {
+      "id": "followup",
+      "name": "Follow-up & Feedback Agent",
+      "telugu": "ఫాలో-అప్ మరియు ఫీడ్‌బ్యాక్ ఏజెంట్",
+      "functions": [
+        "Send configured follow-up messages",
+        "Remind about appointments",
+        "Collect feedback",
+        "Escalate unresolved issues"
+      ]
+    }
+  ]
+}
