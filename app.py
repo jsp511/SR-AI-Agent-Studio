@@ -1,215 +1,146 @@
-from pathlib import Path
 import json
-import requests
+import os
 import streamlit as st
-
-ROOT = Path(__file__).parent
-ASSETS = ROOT / "assets"
-CONFIG = ROOT / "SR_AI_Agent_Studio_Agents.json"
-WEBHOOK_URL = "https://jsp511.app.n8n.cloud/webhook/sr-agent-studio-enquiry"
+import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="SR AI Agent Studio | Smart AI Agents for Small Businesses",
+    page_title="SRAIAGentStudio | AI Agents for Small Businesses",
     page_icon="🤖",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-# ---------- Design ----------
+BLUE = "#155EEF"
+DARK = "#102A56"
+LIGHT = "#EFF6FF"
+WEBHOOK_URL = st.secrets.get(
+    "N8N_CHAT_WEBHOOK",
+    "https://jsp511.app.n8n.cloud/webhook/59edaf6a-a263-4c6b-9a7e-eecf68144f80/chat"
+)
+
+with open("content.json", "r", encoding="utf-8") as f:
+    content = json.load(f)
+
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap');
-:root { --navy:#071a3a; --blue:#1769ff; --cyan:#38c8ff; --ink:#10213e; --muted:#65748b; }
-html, body, [class*="css"] { font-family:'DM Sans','Noto Sans Telugu',sans-serif; }
-.stApp { background:linear-gradient(180deg,#f5f9ff 0%,#ffffff 48%,#f3f8ff 100%); color:var(--ink); }
-.block-container { max-width:1180px; padding-top:1.1rem; padding-bottom:3rem; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap');
+html, body, [class*="css"] {font-family: Inter, 'Noto Sans Telugu', sans-serif;}
+.stApp {background: linear-gradient(180deg,#F7FAFF 0%,#FFFFFF 48%,#F3F8FF 100%);}
+.block-container {padding-top:1.3rem; padding-bottom:3rem; max-width:1200px;}
 #MainMenu, footer, header {visibility:hidden;}
-div[data-testid="stForm"] { background:white; border:1px solid #dce8fb; padding:1.2rem; border-radius:20px; box-shadow:0 14px 40px #123b7610; }
-.hero { background:radial-gradient(circle at 85% 20%,#2d8bff 0,#1554c8 25%,#0a2c69 58%,#071a3a 100%); padding:3.5rem 3rem; border-radius:28px; color:white; box-shadow:0 22px 55px #123e8030; position:relative; overflow:hidden; }
-.hero:after {content:'✦'; position:absolute; right:7%; top:8%; font-size:7rem; color:#ffffff18;}
-.eyebrow { color:#a8dcff; font-size:.83rem; letter-spacing:2px; font-weight:800; text-transform:uppercase; }
-.hero h1 {font-size:clamp(2.8rem,6vw,5.3rem); line-height:1.02; font-weight:900; letter-spacing:-2px; margin:.65rem 0 1rem; color:white;}
-.hero p {font-size:1.08rem; color:#e1efff; max-width:760px; line-height:1.8;}
-.pill {display:inline-block; background:#ffffff18; border:1px solid #ffffff35; border-radius:30px; padding:.45rem .85rem; margin:.25rem .25rem .1rem 0; color:#eff7ff; font-size:.82rem;}
-.section-kicker {color:#1769ff; font-weight:800; letter-spacing:1.8px; font-size:.78rem; text-transform:uppercase;}
-.section-title {font-size:2rem; font-weight:900; color:#0a2045; margin:.2rem 0 .5rem;}
-.section-sub {color:#63738b; line-height:1.75; font-size:1rem;}
-.feature-card {background:white; border:1px solid #e0eafb; border-radius:18px; padding:1.2rem; min-height:150px; box-shadow:0 8px 24px #0b3a7510;}
-.feature-card h3 {color:#102b55; font-size:1.08rem; margin:.35rem 0;}
-.feature-card p {color:#63738b; font-size:.92rem; line-height:1.65; margin:0;}
-.testimonial {background:white; border:1px solid #e0eafb; border-radius:20px; padding:1.1rem; box-shadow:0 10px 28px #0b3a7510; height:100%;}
-.testimonial img {width:100%; border-radius:14px; aspect-ratio:16/9; object-fit:cover; background:#eaf2ff;}
-.quote {color:#253b5b; font-size:.95rem; line-height:1.75; margin:.75rem 0;}
-.person {font-weight:800; color:#102b55;}
-.role {font-size:.82rem; color:#6b7c94;}
-.blue-band {background:linear-gradient(110deg,#0b2a60,#1769ff); color:white; padding:1.8rem 2rem; border-radius:22px;}
-.blue-band h2 {color:white; font-size:1.6rem; margin:0 0 .4rem;}
-.blue-band p {color:#e0edff; margin:0; line-height:1.7;}
-.stButton>button, div[data-testid="stFormSubmitButton"]>button {background:linear-gradient(90deg,#1769ff,#078ce8); color:white; border:0; border-radius:12px; font-weight:800; padding:.65rem 1.2rem;}
-.stButton>button:hover, div[data-testid="stFormSubmitButton"]>button:hover {background:#0a4ec5; color:white; border:0;}
-.small-note {color:#77869b; font-size:.8rem;}
-hr {border-color:#e4edfa;}
+.hero {background:linear-gradient(120deg,#0B2E68 0%,#155EEF 55%,#4B9BFF 100%); padding:3.2rem 3rem; border-radius:28px; color:white; box-shadow:0 18px 45px rgba(21,94,239,.18);}
+.hero h1 {font-size:clamp(2.4rem,6vw,4.6rem); line-height:1.05; letter-spacing:-2px; font-weight:900; margin:0 0 1rem 0;}
+.hero p {font-size:1.12rem; line-height:1.8; color:#EAF2FF; max-width:760px;}
+.pill {display:inline-block; padding:7px 13px; border-radius:99px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); font-size:.86rem; font-weight:700;}
+.section-title {font-size:2rem; color:#102A56; font-weight:850; letter-spacing:-.7px; margin:1.4rem 0 .25rem;}
+.section-sub {color:#526581; margin-bottom:1.25rem;}
+.service-card {height:100%; border:1px solid #DCE8FA; border-radius:20px; background:white; padding:1.25rem; box-shadow:0 8px 24px rgba(16,42,86,.055);}
+.service-card h3 {color:#102A56; font-size:1.12rem; margin:.25rem 0 .5rem;}
+.price {color:#155EEF; font-weight:850; font-size:1.55rem;}
+.mini {color:#526581; font-size:.94rem; line-height:1.6;}
+.biz-wrap {display:flex; gap:16px; overflow-x:auto; padding:6px 2px 18px; scroll-snap-type:x mandatory;}
+.biz-card {flex:0 0 235px; background:white; border:1px solid #DCE8FA; border-radius:18px; overflow:hidden; scroll-snap-align:start; box-shadow:0 8px 24px rgba(16,42,86,.06);}
+.biz-card img {width:100%; height:145px; object-fit:cover; display:block; background:#EAF2FF;}
+.biz-card div {padding:14px;}
+.biz-card b {color:#102A56; font-size:1rem;}
+.biz-card p {color:#526581; font-size:.88rem; line-height:1.5; margin:.4rem 0 0;}
+.info-box {background:#EFF6FF; border:1px solid #D7E6FF; border-radius:18px; padding:1.2rem 1.35rem; color:#183B70;}
+.stButton>button {background:#155EEF; color:white; border:0; border-radius:12px; font-weight:700; padding:.65rem 1.2rem;}
+.stButton>button:hover {background:#0B46C5; color:white;}
+a {color:#155EEF;}
 </style>
 """, unsafe_allow_html=True)
 
-def section_heading(kicker, title, subtitle):
-    st.markdown(f'<div class="section-kicker">{kicker}</div><div class="section-title">{title}</div><div class="section-sub">{subtitle}</div>', unsafe_allow_html=True)
-
-def load_agents():
-    try:
-        with open(CONFIG, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data.get("agents", [])
-    except Exception:
-        return []
-
-# ---------- Hero ----------
-st.markdown("""
+st.markdown(f"""
 <div class="hero">
-  <div class="eyebrow">SMART AUTOMATION • HUMAN-CENTRED SERVICE</div>
-  <h1>SR AI Agent Studio</h1>
-  <p><b>AI Agents that help small businesses grow.</b><br>
-  మీ చిన్న వ్యాపారానికి 24/7 enquiries, customer support, bookings & follow-ups — ఒకే smart AI assistant ద్వారా.</p>
-  <span class="pill">24/7 Customer Enquiries</span><span class="pill">Lead Capture</span>
-  <span class="pill">Appointments & Orders</span><span class="pill">Smart Follow-ups</span>
+  <span class="pill">AI AGENTS • SMART AUTOMATION • SMALL BUSINESS</span>
+  <h1>SRAIAGentStudio</h1>
+  <p><b>Smarter business starts here.</b><br>
+  మీ చిన్న బిజినెస్‌ను మరింత సులభంగా, వేగంగా నిర్వహించడానికి AI Agents మరియు Automation.
+  Customer enquiries, lead follow-ups, voice support మరియు social media పనులకు స్మార్ట్ సహాయం.</p>
 </div>
 """, unsafe_allow_html=True)
 
-st.write("")
-m1, m2, m3, m4 = st.columns(4)
-for col, big, small in [
-    (m1,"24/7","Always-on support"),
-    (m2,"Less Manual Work","తక్కువ మాన్యువల్ పని"),
-    (m3,"Faster Replies","త్వరిత సమాధానాలు"),
-    (m4,"More Leads","మరిన్ని enquiries"),
-]:
-    with col:
-        st.markdown(f'<div class="feature-card"><div style="font-size:1.35rem;font-weight:900;color:#1769ff">{big}</div><p>{small}</p></div>', unsafe_allow_html=True)
+st.markdown('<div class="section-title">Our AI Agent Services | మా సేవలు</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-sub">Choose the support your business needs. మీ బిజినెస్‌కు సరిపోయే AI సేవను ఎంచుకోండి.</div>', unsafe_allow_html=True)
 
-st.write("")
-section_heading("WHAT WE BUILD", "One AI Studio. Many Small Businesses.", "మీ బిజినెస్ ఏదైనా — customer conversations, enquiries, bookings, orders మరియు follow-ups ను సులభంగా ఆటోమేట్ చేయడానికి AI agents.")
-st.write("")
-features = [
-    ("💬","Enquiry & Lead Agent","Customer details collect చేసి, అవసరాన్ని అర్థం చేసుకుని మీ team కి పంపిస్తుంది."),
-    ("📅","Booking Agent","Appointments, visits, consultations కోసం booking requests తీసుకుంటుంది."),
-    ("🛍️","Product & Order Agent","Products, services, availability, order questions కి సమాధానాలు ఇస్తుంది."),
-    ("🔁","Follow-up Agent","కొత్త leads కి timely follow-ups మరియు reminders పంపే workflow."),
-    ("⭐","Feedback & FAQ Agent","Common questions answer చేసి, customer feedback సేకరిస్తుంది."),
-    ("🌐","Telugu + English Agent","మీ customers కి నచ్చిన భాషలో సహజంగా మాట్లాడుతుంది."),
-]
-cols = st.columns(3)
-for i, (emoji, title, desc) in enumerate(features):
+services = content["services"]
+cols = st.columns(3, gap="medium")
+for i, service in enumerate(services):
     with cols[i % 3]:
-        st.markdown(f'<div class="feature-card"><div style="font-size:1.7rem">{emoji}</div><h3>{title}</h3><p>{desc}</p></div>', unsafe_allow_html=True)
-    if i % 3 == 2:
-        st.write("")
+        st.markdown(f"""
+        <div class="service-card">
+          <div style="font-size:2rem">{service['icon']}</div>
+          <h3>{service['name']}</h3>
+          <div class="price">{service['price']}</div>
+          <p class="mini">{service['description']}</p>
+          <p class="mini"><b>తెలుగు:</b> {service['telugu']}</p>
+        </div>
+        """, unsafe_allow_html=True)
+    if i % 3 == 2 and i != len(services)-1:
+        cols = st.columns(3, gap="medium")
 
-st.write("")
-section_heading("BUILT FOR EVERYDAY BUSINESS", "AI Agents for 5 Small-Business Types", "ప్రతి చిన్న వ్యాపారానికి ఒకే రకమైన అవసరాలు ఉండవు. అందుకే మీ business workflow కి తగ్గట్టు agent ని configure చేస్తాము.")
-businesses = [
-    ("boutique.svg","Boutique & Fashion Stores","సైజులు, ధరలు, కొత్త collections, product enquiries మరియు store visits కోసం."),
-    ("salon.svg","Beauty Salons & Spas","Service details, appointment requests, timings మరియు reminders కోసం."),
-    ("bakery.svg","Bakeries & Home Food","Menu enquiries, custom cake orders, pickup details మరియు order updates కోసం."),
-    ("gym.svg","Gyms & Fitness Studios","Trial sessions, membership enquiries, class schedules మరియు lead follow-ups కోసం."),
-    ("realestate.svg","Real Estate & Local Services","Property/service enquiries, visit requests, customer details మరియు follow-ups కోసం."),
-]
-for start in range(0, len(businesses), 2):
-    row = st.columns(2)
-    for j, item in enumerate(businesses[start:start+2]):
-        img, title, desc = item
-        with row[j]:
-            image_path = ASSETS / img
+st.markdown('<div class="section-title">How AI Agents Help Small Businesses</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-sub">చిన్న వ్యాపారాలకు AI Agents ఎలా ఉపయోగపడతాయి?</div>', unsafe_allow_html=True)
+benefit_cols = st.columns(3)
+benefits = content["benefits"]
+for i, benefit in enumerate(benefits):
+    with benefit_cols[i % 3]:
+        st.markdown(f"""
+        <div class="info-box" style="min-height:145px;margin-bottom:12px">
+        <b>{benefit['title']}</b><br><span class="mini">{benefit['detail']}</span><br>
+        <span class="mini"><b>{benefit['telugu']}</b></span>
+        </div>""", unsafe_allow_html=True)
 
-if image_path.is_file():
-    st.image(str(image_path), use_container_width=True)
-else:
-    st.warning(f"Image not found: {img}")
-    st.info("Please upload the assets folder to GitHub.")
-    st.markdown(f"**{title}**")
-    st.caption(desc)
+st.markdown('<div class="section-title">Five Business Examples | ఐదు బిజినెస్ ఉదాహరణలు</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-sub">Swipe horizontally to explore how AI can support different businesses. కారోసెల్‌ను పక్కకు స్క్రోల్ చేయండి.</div>', unsafe_allow_html=True)
+cards = []
+for item in content["business_examples"]:
+    img = item["image"]
+    cards.append(f"""<div class="biz-card"><img src="{img}" alt="{item['name']} illustration"><div><b>{item['name']}</b><p>{item['description']}<br><b>తెలుగు:</b> {item['telugu']}</p></div></div>""")
+st.markdown('<div class="biz-wrap">' + "".join(cards) + '</div>', unsafe_allow_html=True)
 
-st.write("")
-section_heading("CUSTOMER STORIES", "Small-Business Success Stories", "క్రింద ఉన్నవి sample testimonial drafts మాత్రమే — design preview కోసం. నిజమైన customer feedback వచ్చిన తర్వాత వారి అనుమతితో replace చేయండి.")
-testimonials = [
-    ("boutique.svg","“Customer enquiries ని ఒకే చోట collect చేయడం చాలా easy అయింది. ఇప్పుడు product details అడిగిన వాళ్లను మిస్ అవ్వడం లేదు.”","Boutique Owner","Fashion Boutique"),
-    ("salon.svg","“Appointments గురించి మళ్లీ మళ్లీ phone calls చేయాల్సిన పని తగ్గింది. Customers కి timings & services త్వరగా తెలుస్తున్నాయి.”","Salon Manager","Beauty Salon"),
-    ("bakery.svg","“Custom cake enquiries లో flavour, date, size details ముందుగానే collect అవుతున్నాయి. Orders manage చేయడం సులభమైంది.”","Home Baker","Home Bakery"),
-    ("gym.svg","“Trial session కోసం వచ్చే leads వివరాలు వెంటనే వస్తున్నాయి. Interested customers ని timely గా contact చేయగలుగుతున్నాం.”","Fitness Studio Owner","Gym & Fitness"),
-    ("realestate.svg","“Property enquiries, budget మరియు visit preference collect అవ్వడంతో follow-up process మరింత organised అయింది.”","Property Consultant","Real Estate"),
-]
-tcols = st.columns(5)
+st.markdown('<div class="section-title">Talk to Our Enquiry Agent | మా ఎంక్వైరీ ఏజెంట్‌తో మాట్లాడండి</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-sub">Ask about services, pricing, and the best AI solution for your business. మీ సేవలు, ధరలు మరియు మీ బిజినెస్‌కు సరిపోయే AI solution గురించి అడగండి.</div>', unsafe_allow_html=True)
 
-for i, (img, quote, person, role) in enumerate(testimonials):
-    with tcols[i]:
-        st.markdown(
-            f'<div class="testimonial"><img src="assets/{img}"><div class="quote">{quote}</div><div class="person">{person}</div><div class="role">{role}</div></div>',
-            unsafe_allow_html=True
-        )
+chat_html = f"""
+<!DOCTYPE html><html><head>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<style>
+html,body{{margin:0;padding:0;background:transparent;font-family:Inter,Arial,sans-serif;}}
+:root{{--chat--color-primary:#155EEF;--chat--color-primary-shade-50:#0B46C5;--chat--color-primary-shade-100:#083A9E;--chat--window--width:100%;--chat--window--height:620px;}}
+</style></head><body>
+<div id="n8n-chat"></div>
+<script type="module">
+import {{ createChat }} from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+createChat({{
+  webhookUrl: {json.dumps(WEBHOOK_URL)},
+  target: '#n8n-chat',
+  mode: 'fullscreen',
+  showWelcomeScreen: false,
+  defaultLanguage: 'en',
+  initialMessages: [
+    'Welcome to SRAIAGentStudio! 👋',
+    'నమస్కారం! మా AI Agent Services మరియు ధరల గురించి అడగండి.'
+  ],
+  i18n: {{
+    en: {{
+      title: 'SRAIAGentStudio Enquiry Assistant',
+      subtitle: 'AI agents for your small business',
+      footer: '',
+      getStarted: 'Start conversation',
+      inputPlaceholder: 'Ask about services, prices or your business...',
+      closeButtonTooltip: 'Close chat'
+    }}
+  }}
+}});
+</script></body></html>
+"""
+components.html(chat_html, height=680, scrolling=True)
 
-st.write("")
 st.markdown("""
-<div class="blue-band">
-  <h2>Ready to give your business a smart AI assistant?</h2>
-  <p>మీ business details share చేయండి. మీ అవసరానికి సరిపోయే AI agent workflow గురించి మా team మీతో మాట్లాడుతుంది.</p>
+<div style="text-align:center;color:#71829B;font-size:.85rem;padding:1.5rem 0 0">
+  © SRAIAGentStudio • AI Agents & Automation for Small Businesses<br>
+  Final project scope, integrations and pricing are confirmed by the SRAIAGentStudio team.
 </div>
 """, unsafe_allow_html=True)
-
-st.write("")
-section_heading("ENQUIRY AGENT", "Tell Us About Your Business", "ఈ form ద్వారా మీ enquiry మా n8n workflow కి పంపబడుతుంది. Please enter accurate contact details.")
-with st.form("sr_ai_agent_studio_enquiry", clear_on_submit=False):
-    c1, c2 = st.columns(2)
-    with c1:
-        name = st.text_input("Your Name / మీ పేరు *")
-        phone = st.text_input("Phone Number / మొబైల్ నంబర్ *", placeholder="10-digit mobile number")
-        email = st.text_input("Email Address / ఇమెయిల్")
-        business_name = st.text_input("Business Name / బిజినెస్ పేరు")
-    with c2:
-        business_type = st.selectbox("Business Type / వ్యాపార రకం", ["Boutique / Fashion", "Salon / Spa", "Bakery / Food", "Gym / Fitness", "Real Estate", "Retail / Shop", "Education / Coaching", "Clinic / Healthcare", "Other"])
-        agent_needed = st.selectbox("Which AI Agent do you need? / ఏజెంట్ అవసరం?", ["Enquiry & Lead Agent", "Customer Support / FAQ Agent", "Appointment / Booking Agent", "Order & Product Agent", "Follow-up & Reminder Agent", "Complete Business AI Assistant", "Not Sure - Recommend for Me"])
-        language = st.selectbox("Preferred Language / భాష", ["Telugu + English", "Telugu", "English"])
-        budget = st.selectbox("Approximate Budget / బడ్జెట్", ["Not decided yet", "Below ₹5,000", "₹5,000 - ₹15,000", "₹15,000 - ₹30,000", "₹30,000+"])
-    requirement = st.text_area("What do you want your AI agent to do? / మీకు ఏ విధమైన AI agent కావాలి? *", placeholder="Example: Customer enquiries collect చేయాలి, appointments book చేయాలి, WhatsApp లో follow-up చేయాలి...")
-    preferred_time = st.selectbox("Best Time to Contact / సంప్రదించడానికి సమయం", ["Any time", "Morning", "Afternoon", "Evening"])
-    submitted = st.form_submit_button("Send Enquiry / Enquiry పంపండి", use_container_width=True)
-
-if submitted:
-    digits = "".join(ch for ch in phone if ch.isdigit())
-    if not name.strip() or not phone.strip() or not requirement.strip():
-        st.error("Please fill Name, Phone Number and Requirement. / పేరు, ఫోన్ నంబర్, అవసరం తప్పనిసరిగా ఇవ్వండి.")
-    elif len(digits) < 10 or len(digits) > 15:
-        st.error("Please enter a valid phone number (10–15 digits). / సరైన ఫోన్ నంబర్ ఇవ్వండి.")
-    else:
-        payload = {
-            "source": "SR AI Agent Studio Website",
-            "name": name.strip(),
-            "phone": phone.strip(),
-            "email": email.strip(),
-            "businessName": business_name.strip(),
-            "businessType": business_type,
-            "agentNeeded": agent_needed,
-            "requirement": requirement.strip(),
-            "budget": budget,
-            "preferredContactTime": preferred_time,
-            "language": language,
-        }
-        try:
-            response = requests.post(
-                WEBHOOK_URL,
-                json=payload,
-                headers={"Content-Type": "application/json"},
-                timeout=25,
-            )
-            if 200 <= response.status_code < 300:
-                st.success("Thank you! Your enquiry was submitted successfully. / ధన్యవాదాలు! మీ enquiry విజయవంతంగా పంపబడింది.")
-            else:
-                st.error(f"Enquiry could not be submitted. Server returned HTTP {response.status_code}. Please try again or contact us directly.")
-                with st.expander("Technical details"):
-                    st.code(response.text[:1500])
-        except requests.RequestException as exc:
-            st.error("Could not connect to the enquiry service. Please check your internet connection and try again.")
-            with st.expander("Technical details"):
-                st.code(str(exc))
-
-st.write("")
-st.markdown("---")
-st.markdown("<div style='text-align:center;color:#6b7c94'>© 2026 SR AI Agent Studio · Smart AI Agents for Small Businesses<br>చిన్న వ్యాపారాల అభివృద్ధికి స్మార్ట్ AI ఆటోమేషన్</div>", unsafe_allow_html=True)

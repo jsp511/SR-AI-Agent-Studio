@@ -1,0 +1,104 @@
+{
+  "brand": "SRAIAGentStudio",
+  "services": [
+    {
+      "icon": "🎙️",
+      "name": "Voice Agent",
+      "price": "₹30,000",
+      "description": "A voice assistant for routine customer questions and basic conversations, when configured for your business.",
+      "telugu": "కస్టమర్ల సాధారణ ప్రశ్నలకు వాయిస్ ద్వారా సమాధానాలు ఇవ్వడంలో సహాయం."
+    },
+    {
+      "icon": "💬",
+      "name": "Enquiry Agent",
+      "price": "₹15,000",
+      "description": "Answers website enquiries about your services, prices and common questions, and guides visitors to contact you.",
+      "telugu": "మీ సేవలు, ధరలు, సాధారణ ప్రశ్నలకు సమాధానాలు ఇచ్చి enquiry చేయడానికి మార్గనిర్దేశం."
+    },
+    {
+      "icon": "📈",
+      "name": "Leads & Follow-up Agent",
+      "price": "₹20,000",
+      "description": "Supports lead organisation and follow-up workflows when connected to the required tools.",
+      "telugu": "వచ్చిన leads ను నిర్వహించడానికి, follow-up ప్రక్రియను సులభం చేయడానికి సహాయం."
+    },
+    {
+      "icon": "📱",
+      "name": "Social Media Agent",
+      "price": "₹25,000",
+      "description": "Helps prepare content ideas, captions and social media drafts. Publishing needs platform integration.",
+      "telugu": "సోషల్ మీడియా పోస్టుల ఆలోచనలు, captions మరియు content తయారీలో సహాయం."
+    },
+    {
+      "icon": "⚙️",
+      "name": "Complete AI Agent & Automation",
+      "price": "₹50,000",
+      "description": "A combined package for multiple AI-agent and automation requirements. Exact scope is agreed before work begins.",
+      "telugu": "అనేక AI Agents మరియు automation అవసరాలకు కలిపిన ప్యాకేజ్."
+    }
+  ],
+  "benefits": [
+    {
+      "title": "Faster replies",
+      "detail": "Answer common customer questions more consistently.",
+      "telugu": "కస్టమర్ల సాధారణ ప్రశ్నలకు వేగంగా సమాధానాలు."
+    },
+    {
+      "title": "Less repetitive work",
+      "detail": "Reduce repeated manual responses and routine tasks.",
+      "telugu": "మళ్లీ మళ్లీ చేసే పనుల సమయం తగ్గుతుంది."
+    },
+    {
+      "title": "Organised enquiries",
+      "detail": "Guide visitors to share the details your business needs.",
+      "telugu": "కస్టమర్ enquiry వివరాలను క్రమబద్ధంగా సేకరించడంలో సహాయం."
+    },
+    {
+      "title": "After-hours support",
+      "detail": "A deployed agent can answer common questions when your team is unavailable.",
+      "telugu": "టీమ్ అందుబాటులో లేనప్పుడు కూడా సాధారణ ప్రశ్నలకు సమాధానాలు."
+    },
+    {
+      "title": "Follow-up support",
+      "detail": "Help with reminders and follow-up steps when integrations are configured.",
+      "telugu": "సరైన integrations ఉంటే follow-up పనులకు సహాయం."
+    },
+    {
+      "title": "Content assistance",
+      "detail": "Prepare social media ideas and draft captions more efficiently.",
+      "telugu": "సోషల్ మీడియా content తయారీ సులభం."
+    }
+  ],
+  "business_examples": [
+    {
+      "name": "Dental & Healthcare Clinics",
+      "description": "Handle general service enquiries and appointment requests.",
+      "telugu": "సేవల వివరాలు, appointment enquiries.",
+      "image": "assets/dental.svg"
+    },
+    {
+      "name": "Real Estate",
+      "description": "Respond to basic property questions and collect buyer enquiries.",
+      "telugu": "ప్రాపర్టీ వివరాలు, buyer enquiries.",
+      "image": "assets/realestate.svg"
+    },
+    {
+      "name": "Education & Coaching",
+      "description": "Explain courses, batches and fee information provided by the centre.",
+      "telugu": "కోర్సులు, బ్యాచ్‌లు, ఫీజుల వివరాలు.",
+      "image": "assets/education.svg"
+    },
+    {
+      "name": "Salons & Wellness",
+      "description": "Share service details and collect booking requests.",
+      "telugu": "సేవల వివరాలు, booking requests.",
+      "image": "assets/salon.svg"
+    },
+    {
+      "name": "Retail & E-commerce",
+      "description": "Answer product and order FAQs using accurate connected business data.",
+      "telugu": "ఉత్పత్తులు, ఆర్డర్ల సాధారణ ప్రశ్నలు.",
+      "image": "assets/retail.svg"
+    }
+  ]
+}
